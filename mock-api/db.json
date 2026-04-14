@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "testuser@example.com",
+      "name": "Test User",
+      "role": "admin",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "email": "jane.doe@example.com",
+      "name": "Jane Doe",
+      "role": "user",
+      "createdAt": "2024-01-02T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "email": "bob.smith@example.com",
+      "name": "Bob Smith",
+      "role": "user",
+      "createdAt": "2024-01-03T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "email": "alice.wang@example.com",
+      "name": "Alice Wang",
+      "role": "editor",
+      "createdAt": "2024-01-04T00:00:00Z"
+    },
+    {
+      "id": 5,
+      "email": "charlie.b@example.com",
+      "name": "Charlie Brown",
+      "role": "user",
+      "createdAt": "2024-01-05T00:00:00Z"
+    }
+  ],
+  "auth": [
+    {
+      "id": 1,
+      "email": "testuser@example.com",
+      "token": "mock-jwt-token-dev-abc123",
+      "expiresIn": 3600,
+      "user": {
+        "email": "testuser@example.com",
+        "role": "admin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+It's a callable feature — other features invoke it with call read(...) to get a token, then set the header globally in Background. 
+
+Zero duplication.
+
+The users.feature showcases Karate's power: 
+fuzzy matching (#string, #number, #present), 
+match each for array validation, 
+Scenario Outline for data-driven tests, 
+inline JSON schemas, 
+and chained create-then-verify flows — all without a single line of Java glue code.

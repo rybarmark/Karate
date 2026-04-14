@@ -1,0 +1,12 @@
+{
+  "name": "angular-app-placeholder",
+  "version": "1.0.0",
+  "description": "Placeholder app serving testbed UI with correct data-testid attributes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

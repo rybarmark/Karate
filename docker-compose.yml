@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Angular frontend
+  angular-app:
+    build: ./angular-app
+    ports:
+      - "4200:4200"
+    depends_on:
+      - api-mock
+
+  # Mock API server (json-server for quick prototyping)
+  api-mock:
+    build: ./mock-api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./mock-api/db.json:/data/db.json
+      - ./mock-api/routes.json:/data/routes.json
+
+  # Playwright test runner
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.45.0-focal
+    working_dir: /tests
+    volumes:
+      - ./playwright:/tests
+    environment:
+      - BASE_URL=http://angular-app:4200
+    depends_on:
+      - angular-app
+    command: npx playwright test
+
+  # Karate test runner
+  karate:
+    image: maven:3.9-eclipse-temurin-17
+    working_dir: /karate
+    volumes:
+      - ./karate:/karate
+    environment:
+      - KARATE_ENV=dev
+    depends_on:
+      - api-mock
+    command: mvn test -Dkarate.env=dev
